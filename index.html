@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#21152d">
+<meta name="description" content="Treino de 5 dias com foco em glúteos, pernas e fortalecimento dos braços.">
+<link rel="manifest" href="manifest.json">
+<title>Treino Delas</title>
+<style>
+:root{--bg:#100d17;--panel:#211a2b;--panel2:#2b2238;--pink:#f28ab8;--blue:#8db8ff;--text:#fff8fc;--muted:#c4b8cc;--line:#493951;--ok:#8ee0b1}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#171020,#0e0c15 65%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:95px}
+header{padding:24px 18px 18px;background:linear-gradient(120deg,#38213e,#202849);border-bottom:1px solid var(--line)}
+header small{color:#f6b7d3;letter-spacing:.12em;text-transform:uppercase;font-weight:700}h1{font-size:27px;margin:6px 0}header p{color:#e4d9eb;margin:0;font-size:14px}
+.wrap{max-width:760px;margin:auto;padding:16px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:2px 0 16px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;font-size:21px;color:var(--pink)}.stat span{font-size:11px;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 16px}.day{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:10px 2px;font-weight:700}.day.active{background:linear-gradient(145deg,#e77eae,#788fdb);color:#1b1422;border-color:transparent}
+.day small{display:block;font-size:10px;font-weight:500}
+h2{font-size:20px;margin:10px 0 4px}.subtitle{color:var(--muted);font-size:13px;margin:0 0 14px}
+.progress{height:8px;background:#382e42;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:linear-gradient(90deg,var(--pink),var(--blue));width:0}
+.exercise{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0;display:grid;grid-template-columns:28px 1fr;gap:10px}
+.exercise.done{border-color:#4c9c78;background:#1b2b29}.exercise input[type=checkbox]{width:21px;height:21px;accent-color:#e989b8;margin:2px 0}
+.exname{font-weight:700;font-size:15px}.meta{color:var(--muted);font-size:12px;margin-top:3px}
+.excontrols{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.excontrols label{font-size:11px;color:var(--muted)}.excontrols input{width:88px;background:#17121f;border:1px solid var(--line);border-radius:9px;padding:8px;color:white;font-size:14px}
+button{cursor:pointer}.primary{background:linear-gradient(110deg,#e982b2,#91aef0);color:#201629;border:0;border-radius:12px;padding:12px 15px;font-weight:800}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-weight:650}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.timer{background:linear-gradient(120deg,#38213e,#202849);border:1px solid #65506e;border-radius:16px;padding:14px;margin:15px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.timer strong{font-size:26px;font-variant-numeric:tabular-nums}.timer p{margin:2px 0;color:var(--muted);font-size:12px}
+.note{background:#292333;border:1px solid #594a62;border-radius:14px;padding:13px;color:#e4d9eb;font-size:12px;line-height:1.5;margin-top:18px}
+.history{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:16px}.history h3{margin:0 0 8px}.history ul{padding-left:18px;color:var(--muted);font-size:13px}
+footer{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#17121feF;border-top:1px solid var(--line);backdrop-filter:blur(12px);display:flex;justify-content:center;z-index:5}.footerinner{width:100%;max-width:760px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+@media(min-width:650px){.days{max-width:560px}.exercise{padding:16px}.wrap{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding:0"><small>Programa de musculação</small><h1>Treino Delas ♡</h1><p>5 dias por semana · prioridade em glúteos e pernas · fortalecimento dos braços</p></div></header>
+<main class="wrap">
+<section class="summary">
+ <div class="stat"><b>5</b><span>dias por semana</span></div>
+ <div class="stat"><b>60 min</b><span>por sessão, no máximo</span></div>
+ <div class="stat"><b>3 + 2</b><span>inferiores + superiores</span></div>
+</section>
+<nav class="days" id="days" aria-label="Dias de treino"></nav>
+<section>
+ <h2 id="workoutTitle"></h2><p class="subtitle" id="workoutFocus"></p>
+ <div class="progress"><div id="progressBar"></div></div>
+ <p class="subtitle" id="progressText">0 de 0 exercícios concluídos</p>
+ <div id="exerciseList"></div>
+ <div class="actions">
+  <button class="primary" id="finishBtn">Finalizar treino do dia</button>
+  <button class="secondary" id="resetBtn">Desmarcar exercícios</button>
+ </div>
+</section>
+<section class="timer">
+ <div><b>Descanso</b><p id="timerStatus">Pronto para começar</p></div>
+ <strong id="timerDisplay">01:00</strong>
+ <div style="display:flex;gap:6px;flex-direction:column">
+ <select id="restDuration" aria-label="Duração do descanso" style="background:#17121f;color:white;border:1px solid var(--line);border-radius:8px;padding:7px">
+  <option value="45">45 segundos</option><option value="60" selected>60 segundos</option><option value="75">75 segundos</option><option value="90">90 segundos</option><option value="120">120 segundos</option>
+ </select>
+ <button class="secondary" id="timerStart">Iniciar</button><button class="secondary" id="timerStop">Parar</button>
+</div>
+</section>
+<section class="history"><h3>Histórico de treinos</h3><div id="historyList" class="subtitle">Nenhum treino finalizado ainda.</div><button class="secondary" id="clearHistory" style="margin-top:10px">Apagar histórico</button></section>
+<section class="note"><b>Cuidados com o lipedema:</b> a musculação pode ajudar no fortalecimento e na capacidade funcional, mas não elimina o lipedema nem reduz gordura localizada. Ajuste cargas e exercícios conforme dor, sensibilidade e inchaço. Se houver piora persistente dos sintomas, interrompa o exercício que provocou o desconforto e procure orientação da equipe de saúde. Use compressão somente se indicada pelo profissional que acompanha o caso.</section>
+</main>
+<footer><div class="footerinner"><span>Treino Delas</span><span>Seus registros ficam neste aparelho</span></div></footer>
+<script>
+const workouts=[
+ {day:"SEG",name:"Segunda-feira · Glúteos A",focus:"Glúteos e quadríceps · força e volume",rest:90,items:[["Elevação pélvica","4 séries · 8–12 repetições"],["Agachamento no Smith","3 séries · 10–12 repetições"],["Leg press","3 séries · 10–12 repetições"],["Cadeira extensora","2 séries · 12–15 repetições"],["Cadeira abdutora","2 séries · 15–20 repetições"]]},
+ {day:"TER",name:"Terça-feira · Superiores A",focus:"Costas, peito e braços",rest:60,items:[["Puxada frontal","3 séries · 12 repetições"],["Remada sentada","3 séries · 12 repetições"],["Supino máquina","2 séries · 12 repetições"],["Rosca bíceps","3 séries · 12 repetições"],["Tríceps corda","3 séries · 12 repetições"],["Elevação lateral","2 séries · 15 repetições"]]},
+ {day:"QUA",name:"Quarta-feira · Glúteos B",focus:"Posterior de coxa e glúteos",rest:90,items:[["Stiff com halteres","3 séries · 10–12 repetições"],["Mesa flexora","3 séries · 12 repetições"],["Flexora sentada","2 séries · 12 repetições"],["Elevação pélvica","3 séries · 10–12 repetições"],["Coice na polia","2 séries · 12–15 cada perna"]]},
+ {day:"QUI",name:"Quinta-feira · Superiores B",focus:"Costas, ombros e braços",rest:60,items:[["Remada articulada","3 séries · 12 repetições"],["Puxada aberta","2 séries · 12 repetições"],["Crucifixo máquina","2 séries · 12 repetições"],["Rosca martelo","3 séries · 12 repetições"],["Tríceps na polia","3 séries · 12 repetições"],["Elevação lateral","2 séries · 15 repetições"]]},
+ {day:"SEX",name:"Sexta-feira · Glúteos C",focus:"Glúteos e quadríceps",rest:90,items:[["Agachamento no Smith","3 séries · 10–12 repetições"],["Leg press","3 séries · 12 repetições"],["Cadeira extensora","2 séries · 12–15 repetições"],["Coice na polia","3 séries · 12–15 repetições"],["Cadeira abdutora","2 séries · 15–20 repetições"]]}
+];
+let selected=0, timer=null, remaining=60;
+const key="treinoDelasDataV1";
+let store=JSON.parse(localStorage.getItem(key)||'{"checks":{},"weights":{},"history":[]}');
+function save(){localStorage.setItem(key,JSON.stringify(store))}
+function render(){
+ const nav=document.getElementById("days");nav.innerHTML="";
+ workouts.forEach((w,i)=>{let b=document.createElement("button");b.className="day"+(i===selected?" active":"");b.innerHTML=w.day+"<small>Dia "+(i+1)+"</small>";b.onclick=()=>{selected=i;render()};nav.appendChild(b)});
+ const w=workouts[selected];
+ document.getElementById("workoutTitle").textContent=w.name;document.getElementById("workoutFocus").textContent=w.focus;
+ const list=document.getElementById("exerciseList");list.innerHTML="";
+ let completed=0,total=0;
+ w.items.forEach((item,i)=>{
+  const exerciseKey=selected+"_"+i;
+  store.sets=store.sets||{};
+  if(!store.sets[exerciseKey]) {
+   const defaultSets=parseInt(item[1],10)||3;
+   store.sets[exerciseKey]=Array.from({length:defaultSets},()=>({weight:"",done:false}));
+  }
+  const sets=store.sets[exerciseKey];
+  const card=document.createElement("article");card.className="exercise";
+  const title=document.createElement("div");
+  title.innerHTML=`<div class="exname">${item[0]}</div><div class="meta">${item[1].replace(/^\\d+ séries? · /,"")}</div>`;
+  const setList=document.createElement("div");setList.style.marginTop="10px";
+  sets.forEach((set,j)=>{
+   total++;if(set.done)completed++;
+   const row=document.createElement("div");
+   row.style.cssText="display:grid;grid-template-columns:24px 1fr 88px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)";
+   row.innerHTML=`<input type="checkbox" aria-label="Concluir série ${j+1}" ${set.done?"checked":""}><div><b style="font-size:13px">Série ${j+1}</b><div class="meta">${set.done?"Concluída":"Pendente"}</div></div><label style="font-size:10px;color:var(--muted)">Peso (kg)<input type="number" min="0" step="0.5" inputmode="decimal" placeholder="kg" value="${set.weight||""}" style="display:block;width:84px;background:#17121f;border:1px solid var(--line);border-radius:8px;padding:7px;color:white;margin-top:3px"></label>`;
+   const cb=row.querySelector('input[type=checkbox]');
+   cb.onchange=()=>{set.done=cb.checked;save();if(cb.checked){startTimer(w.rest);document.getElementById("timerStatus").textContent=`Descanso após ${item[0]} · série ${j+1}`;}render()};
+   const wt=row.querySelector('input[type=number]');wt.onchange=()=>{set.weight=wt.value;save()};
+   setList.appendChild(row);
+  });
+  const controls=document.createElement("div");controls.className="actions";controls.style.margin="8px 0 0";
+  const add=document.createElement("button");add.className="secondary";add.textContent="+ Adicionar série";add.onclick=()=>{sets.push({weight:"",done:false});save();render()};
+  const remove=document.createElement("button");remove.className="secondary";remove.textContent="− Retirar série";remove.disabled=sets.length<=1;remove.onclick=()=>{if(sets.length>1){sets.pop();save();render()}};
+  controls.append(add,remove);
+  card.append(title,setList,controls);list.appendChild(card);
+ });
+ save();
+ document.getElementById("progressBar").style.width=(total?completed/total*100:0)+"%";
+ document.getElementById("progressText").textContent=`${completed} de ${total} séries concluídas`;
+ renderHistory();
+}
+function startTimer(seconds){clearInterval(timer);remaining=Number(document.getElementById("restDuration")?.value||seconds||60);updateTimer();document.getElementById("timerStatus").textContent="Descanso em andamento";timer=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(timer);timer=null;remaining=0;updateTimer();document.getElementById("timerStatus").textContent="Descanso concluído!"}},1000)}
+function updateTimer(){document.getElementById("timerDisplay").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0")}
+document.getElementById("timerStart").onclick=()=>startTimer(Number(document.getElementById("restDuration").value||60));
+document.getElementById("timerStop").onclick=()=>{clearInterval(timer);timer=null;document.getElementById("timerStatus").textContent="Cronômetro pausado"};
+document.getElementById("finishBtn").onclick=()=>{let checks=store.checks[selected]||[];if(!checks.filter(Boolean).length){alert("Marque pelo menos um exercício antes de finalizar.");return}store.history.unshift({date:new Date().toLocaleString("pt-BR"),name:workouts[selected].name,done:checks.filter(Boolean).length,total:workouts[selected].items.length});save();renderHistory();alert("Treino registrado neste aparelho!")};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Desmarcar todos os exercícios deste dia?")){store.checks[selected]=[];save();render()}};
+function renderHistory(){const el=document.getElementById("historyList");if(!store.history.length){el.textContent="Nenhum treino finalizado ainda.";return}el.innerHTML="<ul>"+store.history.slice(0,20).map(h=>`<li><b>${h.name}</b> — ${h.done}/${h.total} exercícios<br>${h.date}</li>`).join("")+"</ul>"}
+document.getElementById("clearHistory").onclick=()=>{if(confirm("Apagar todo o histórico salvo neste aparelho?")){store.history=[];save();renderHistory()}};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
